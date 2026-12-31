@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>كل سنة وانتِ طيبة يا روان | 2027</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold-light: #f6e2a6;
+      --gold-main: #d4af37;
+      --gold-deep: #997422;
+      --bg-space: #050507;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-space);
+      color: #fdf8ec;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-space);
+      min-height: 100vh;
+    }
+
+    .font-ruqaa,
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+
+    .font-ruqaa {
+      font-weight: 700;
+    }
+
+    .font-tajawal {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    #galaxyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .text-gold-glow {
+      color: #fff6dc;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.75), 0 0 40px rgba(212, 175, 55, 0.35);
+    }
+
+    .glass-card {
+      background: rgba(14, 12, 10, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(212, 175, 55, 0.05);
+    }
+
+    .keypad-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: #fdf6e3;
+      font-size: 1.5rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .keypad-btn:active {
+      transform: scale(0.92);
+      background: rgba(212, 175, 55, 0.28);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    }
+
+    @media (hover: hover) {
+      .keypad-btn:hover {
+        background: rgba(212, 175, 55, 0.18);
+        border-color: rgba(246, 226, 166, 0.65);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+
+    .shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    .pass-slot {
+      width: 34px;
+      height: 44px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #fff6dc;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pass-slot.filled {
+      border-bottom-color: #f6e2a6;
+      text-shadow: 0 0 12px rgba(246, 226, 166, 0.9);
+    }
+
+    @keyframes floatArrow {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(10px); opacity: 1; }
+    }
+
+    .bounce-arrow {
+      animation: floatArrow 1.8s ease-in-out infinite;
+    }
+
+    .counter-ring-main {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(10, 9, 7, 0.72) 70%);
+      border: 2px solid rgba(246, 226, 166, 0.68);
+      box-shadow: 0 0 36px rgba(212, 175, 55, 0.28), inset 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .counter-ring-orb {
+      background: rgba(14, 12, 9, 0.78);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
+    }
+
+    .orbit-track {
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 6px #f6e2a6) drop-shadow(0 0 14px #d4af37);
+      }
+      50% {
+        transform: scale(1.42);
+        filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 28px #f6e2a6);
+      }
+    }
+
+    .star-active {
+      animation: starPulse 1.35s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .star-visited {
+      filter: drop-shadow(0 0 8px rgba(246, 226, 166, 0.85));
+      cursor: pointer;
+    }
+
+    .star-locked {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinVinyl 14s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(212, 175, 55, 0.26) 0px,
+          rgba(166, 124, 34, 0.14) 2px,
+          rgba(42, 31, 10, 0.88) 4px,
+          rgba(18, 14, 7, 0.96) 7px
+        ),
+        conic-gradient(
+          from 45deg,
+          #997422 0deg,
+          #f6e2a6 50deg,
+          #b88924 115deg,
+          #2c2108 180deg,
+          #d4af37 240deg,
+          #fff1c2 290deg,
+          #7a5a14 360deg
+        );
+      box-shadow: 0 0 55px rgba(212, 175, 55, 0.28), inset 0 0 22px rgba(255, 244, 204, 0.22);
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b88924, #f6e2a6);
+      border-radius: 9999px;
+      box-shadow: 0 0 10px rgba(246, 226, 166, 0.7);
+      transition: width 0.2s linear;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="relative text-[#fdf8ec]">
+
+  <canvas id="galaxyCanvas"></canvas>
+
+  <button
+    id="audioToggleBtn"
+    aria-label="تشغيل أو كتم الصوت"
+    class="fixed top-4 left-4 z-50 w-11 h-11 rounded-full glass-card flex items-center justify-center text-[#f6e2a6] hover:scale-105 active:scale-95 transition-transform"
+  >
+    <svg id="iconMuted" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+    </svg>
+    <svg id="iconUnmuted" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+    </svg>
+  </button>
+
+  <section
+    id="lockScreen"
+    class="fixed inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 bg-black/60 backdrop-blur-[8px] transition-opacity duration-1000"
+  >
+    <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-[340px] flex flex-col items-center">
+      <div class="w-14 h-14 rounded-full bg-[#d4af37]/15 border border-[#f6e2a6]/50 flex items-center justify-center mb-4 shadow-[0_0_24px_rgba(212,175,55,0.35)]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#f6e2a6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <div class="text-center mb-6">
+        <h1 class="font-amiri text-2xl sm:text-3xl font-bold text-gold-glow mb-2 leading-snug">
+          اكتبي الباسورد عشان تفتحي هديتك يا روان
+        </h1>
+        <p class="text-xs sm:text-sm text-[#e8d5a3]/80 font-tajawal">
+          <span dir="ltr">(7/9/2012 - بدون فواصل)</span>
+        </p>
+      </div>
+
+      <div id="passSlots" dir="ltr" class="flex items-center justify-center gap-2.5 sm:gap-3 mb-7">
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="0"></div>
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="1"></div>
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="2"></div>
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="3"></div>
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="4"></div>
+        <div class="pass-slot !w-7 !h-9 !text-xl" data-index="5"></div>
+      </div>
+
+      <div dir="ltr" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-[240px] mx-auto">
+        <button class="keypad-btn !w-16 !h-16" data-key="1">1</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="2">2</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="3">3</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="4">4</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="5">5</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="6">6</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="7">7</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="8">8</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="9">9</button>
+        <button class="keypad-btn !w-16 !h-16 !text-xs !font-bold text-[#f6e2a6]" data-key="clear" aria-label="مسح الكل">C</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="0">0</button>
+        <button class="keypad-btn !w-16 !h-16" data-key="backspace" aria-label="مسح">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#f6e2a6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="lockError" class="mt-4 text-xs text-amber-300/90 h-4 opacity-0 transition-opacity duration-300">
+        جربي تاني يا روان ✨
+      </p>
+    </div>
+  </section>
+
+  <main id="mainContent" class="relative z-10 opacity-0 pointer-events-none transition-opacity duration-1000">
+
+    <section id="heroSection" class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative">
+      <div class="mt-10 sm:mt-16">
+        <div dir="ltr" class="font-amiri text-5xl sm:text-7xl font-bold tracking-wide text-gold-glow mb-4">
+          01 Jan 2027
+        </div>
+        <h2 class="font-ruqaa text-3xl sm:text-5xl text-[#fff4d6] drop-shadow-[0_2px_18px_rgba(212,175,55,0.6)] leading-relaxed mb-3">
+          كل سنة وإنتي طيبة يا <span id="recipientNameHero">روان</span>
+        </h2>
+        <p class="text-base sm:text-xl text-[#f6e2a6]/90 font-medium mb-2">
+          سنة جديدة وإحنا سوا 2027
+        </p>
+        <p class="text-sm sm:text-base text-[#e8d5a3]/80">
+          ٥ سنين مع بعض، ولسه أحلى أيامنا جاية 🤍
+        </p>
+      </div>
+
+      <a href="#counterSection" aria-label="انزلي لتحت" class="absolute bottom-10 left-1/2 -translate-x-1/2 bounce-arrow p-3 text-[#f6e2a6]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </section>
+
+    <section id="counterSection" class="min-h-[85vh] flex flex-col items-center justify-center px-6 py-20 text-center">
+      <h2 class="font-ruqaa text-4xl sm:text-5xl text-gold-glow mb-2">بدايتنا</h2>
+      <p class="text-sm sm:text-base text-[#e8d5a3]/85 mb-12">
+        ٥ سنين سوا من <span id="startDateDisplay" dir="ltr" class="font-medium text-[#f6e2a6]">31-12-2021</span>
+      </p>
+
+      <div class="relative w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] flex items-center justify-center mb-10">
+        <div class="absolute inset-4 rounded-full orbit-track"></div>
+
+        <div class="counter-ring-main relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center">
+          <span id="daysCount" class="text-4xl sm:text-5xl font-bold text-[#fff8e6] tabular-nums">0</span>
+          <span class="text-sm text-[#e8d5a3] mt-1">يوم</span>
+        </div>
+
+        <div class="counter-ring-orb absolute top-4 left-2 sm:left-4 w-20 h-20 sm:w-[86px] sm:h-[86px] rounded-full flex flex-col items-center justify-center">
+          <span id="hoursCount" class="text-2xl font-bold text-[#fff6dc] tabular-nums">00</span>
+          <span class="text-[11px] text-[#e8d5a3]">ساعة</span>
+        </div>
+
+        <div class="counter-ring-orb absolute top-4 right-2 sm:right-4 w-20 h-20 sm:w-[86px] sm:h-[86px] rounded-full flex flex-col items-center justify-center">
+          <span id="secondsCount" class="text-2xl font-bold text-[#fff6dc] tabular-nums">00</span>
+          <span class="text-[11px] text-[#e8d5a3]">ثانية</span>
+        </div>
+
+        <div class="counter-ring-orb absolute -bottom-1 left-1/2 -translate-x-1/2 w-20 h-20 sm:w-[86px] sm:h-[86px] rounded-full flex flex-col items-center justify-center">
+          <span id="minutesCount" class="text-2xl font-bold text-[#fff6dc] tabular-nums">00</span>
+          <span class="text-[11px] text-[#e8d5a3]">دقيقة</span>
+        </div>
+      </div>
+
+      <p id="fullDurationText" class="text-base sm:text-lg text-[#f6e2a6] font-medium tracking-wide">
+        ...
+      </p>
+    </section>
+
+    <section id="letterSection" class="min-h-[85vh] flex flex-col items-center justify-center px-5 py-16">
+      <h2 class="font-ruqaa text-4xl sm:text-5xl text-gold-glow mb-8 text-center">رسالتي ليكي</h2>
+
+      <article class="glass-card rounded-3xl p-6 sm:p-10 max-w-xl w-full text-right leading-9 text-[16.5px] sm:text-[18px] text-[#fdf4df]/95 space-y-5">
+        <p class="font-amiri text-2xl text-[#f6e2a6]">روان،</p>
+        <p>
+          عدّى علينا ٥ سنين سوا يا روان، وأنا بجد كل يوم بحمد ربنا إنك في حياتي. خمس سنين بكل اللي فيهم من ضحك وكلامنا اللي مبيخلصش، ومواقف كتير عرفتني قد إيه أنا محظوظ بوجودك جنبي.
+        </p>
+        <p>
+          أحلى حاجة فيكي إنك بتهوني عليا أي يوم صعب، ضحكتك لوحدها بتغير مودي في ثانية، ووقفتك جنبي دايمًا هي أكتر حاجة بتطمني وبتخليني أكمّل. حتى تفاصيلنا الصغيرة اللي يمكن محدش غيرنا ياخد باله منها، هي أكتر حاجات أنا بحبها ومتمسك بيها.
+        </p>
+        <p class="font-medium text-[#fff4d1]">
+          أنا بحبك أوي يا روان، و٥ سنين معاكي عدوا كأنهم يوم واحد من كتر ما إنتي مخليا الدنيا أحلى.
+        </p>
+        <p>
+          وفي بداية 2027، مش طالب من الدنيا حاجة غير إننا نفضل سوا دايمًا، ونحقق كل اللي بنحلم بيه وإحنا ماسكين إيد بعض، وربنا يخليكي ليا ويبعد عنك أي حاجة تزعلك.
+        </p>
+        <p class="pt-2 text-[#f6e2a6] font-amiri text-2xl">
+          كل سنة وإنتي طيبة ومعايا وبخير يا أغلى حد عندي. 🤍
+        </p>
+      </article>
+    </section>
+
+    <section id="constellationSection" class="min-h-[90vh] flex flex-col items-center justify-center px-4 py-20 text-center">
+      <h2 class="font-ruqaa text-4xl sm:text-5xl text-gold-glow mb-2">عارفة؟</h2>
+      <p id="constellationHint" class="text-sm sm:text-base text-[#e8d5a3]/90 mb-8 transition-all duration-300">
+        المسي النجمة اللي بتلمع
+      </p>
+
+      <div class="relative w-full max-w-[360px] aspect-square mx-auto flex items-center justify-center">
+        <svg id="heartSvg" viewBox="0 0 320 300" class="w-full h-full overflow-visible">
+          <defs>
+            <radialGradient id="heartGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f6e2a6" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#d4af37" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle id="heartBackdropGlow" cx="160" cy="148" r="120" fill="url(#heartGlow)" opacity="0" class="transition-opacity duration-1000" />
+          <g id="constellationLines"></g>
+          <g id="constellationStars"></g>
+        </svg>
+      </div>
+
+      <div class="min-h-[70px] flex items-center justify-center px-4 mt-4">
+        <p
+          id="constellationMessage"
+          class="font-ruqaa text-2xl sm:text-3xl text-[#fff6dc] drop-shadow-[0_0_16px_rgba(212,175,55,0.65)] transition-all duration-500 opacity-0 transform translate-y-2"
+        ></p>
+      </div>
+    </section>
+
+    <section id="musicSection" class="min-h-[85vh] flex flex-col items-center justify-center px-6 py-20 text-center">
+      <h2 class="font-ruqaa text-4xl sm:text-5xl text-gold-glow mb-10">أغنية ليكي</h2>
+
+      <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center mb-8">
+        <div class="absolute inset-0 rounded-full bg-[#d4af37]/10 blur-2xl pointer-events-none"></div>
+        <div
+          id="vinylDisc"
+          class="vinyl-disc vinyl-spin w-full h-full rounded-full flex items-center justify-center relative border border-[#f6e2a6]/35"
+        >
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[#f6e2a6]/65 shadow-[0_0_25px_rgba(255,244,204,0.45)]">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <defs>
+                <radialGradient id="moonSurface" cx="38%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fff8e3" />
+                  <stop offset="45%" stop-color="#dfd2b5" />
+                  <stop offset="80%" stop-color="#9e9073" />
+                  <stop offset="100%" stop-color="#5e533f" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="60" fill="url(#moonSurface)" />
+              <circle cx="38" cy="40" r="10" fill="#a89a7c" opacity="0.38" />
+              <circle cx="76" cy="48" r="14" fill="#8f8166" opacity="0.32" />
+              <circle cx="54" cy="78" r="12" fill="#85775d" opacity="0.35" />
+              <circle cx="82" cy="80" r="7" fill="#7a6d55" opacity="0.3" />
+              <circle cx="32" cy="72" r="6" fill="#94866b" opacity="0.28" />
+              <circle cx="60" cy="26" r="5" fill="#b5a788" opacity="0.28" />
+            </svg>
+          </div>
+          <div class="absolute w-3 h-3 rounded-full bg-[#1a150b] border border-[#f6e2a6]/60"></div>
+        </div>
+      </div>
+
+      <h3 id="songTitleLabel" class="font-ruqaa text-3xl text-[#fff4d6] mb-1">حلم سنين</h3>
+      <p id="songArtistLabel" class="text-sm text-[#e8d5a3]/85 mb-6">تامر حسني</p>
+
+      <div class="w-full max-w-xs mx-auto mb-6">
+        <div id="progressTrack" class="progress-track mb-2" dir="ltr">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[#e8d5a3]/85 tabular-nums" dir="ltr">
+          <span id="currentTimeLabel">0:00</span>
+          <span id="totalTimeLabel">0:00</span>
+        </div>
+      </div>
+
+      <button
+        id="playPauseBtn"
+        aria-label="تشغيل أو إيقاف الأغنية"
+        class="w-16 h-16 rounded-full bg-gradient-to-br from-[#f6e2a6] to-[#b88924] text-[#1a1408] flex items-center justify-center shadow-[0_0_28px_rgba(212,175,55,0.5)] hover:scale-105 active:scale-95 transition-transform"
+      >
+                <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 translate-x-[-2px]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+        </svg>
+        <svg id="pauseIcon" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" />
+        </svg>
+      </button>
+
+      <p id="musicHint" class="text-xs text-[#e8d5a3]/70 mt-5">دوسي على الأغنية 🎵</p>
+    </section>
+
+    <section id="endSection" class="min-h-[70vh] flex flex-col items-center justify-center px-6 py-20 text-center">
+      <div class="w-16 h-px bg-[#d4af37]/60 mb-10"></div>
+      <p class="font-ruqaa text-3xl sm:text-4xl text-gold-glow mb-4">وكل سنة وإحنا سوا</p>
+      <p class="text-sm sm:text-base text-[#e8d5a3]/85 tracking-[0.3em]" dir="ltr">01 / 01 / 2027</p>
+      <p class="mt-12 font-amiri text-xl text-[#f6e2a6]">من مهند، بكل حب 🤍</p>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============ galaxy background ============ */
+    (function () {
+      var canvas = document.getElementById('galaxyCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var stars = [];
+
+      function build() {
+        var count = Math.min(200, Math.max(70, Math.round((canvas.width * canvas.height) / 11000)));
+        stars = [];
+        for (var i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.5 + 0.25,
+            p: Math.random() * Math.PI * 2,
+            s: Math.random() * 0.018 + 0.004
+          });
+        }
+      }
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        build();
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < stars.length; i++) {
+          var st = stars[i];
+          st.p += st.s;
+          var a = 0.3 + Math.abs(Math.sin(st.p)) * 0.7;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(246,226,166,' + a.toFixed(3) + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      frame();
+    })();
+
+    /* ============ lock screen ============ */
+    var PASSCODE = '792012';
+
+    (function () {
+      var entry = '';
+      var slots = Array.prototype.slice.call(document.querySelectorAll('.pass-slot'));
+      var lockScreen = document.getElementById('lockScreen');
+      var mainContent = document.getElementById('mainContent');
+      var lockError = document.getElementById('lockError');
+      var card = document.querySelector('#lockScreen .glass-card');
+      var unlocked = false;
+
+      function render() {
+        slots.forEach(function (slot, i) {
+          slot.textContent = entry[i] || '';
+          slot.classList.toggle('filled', Boolean(entry[i]));
+        });
+      }
+
+      function check() {
+        if (entry === PASSCODE) {
+          unlocked = true;
+          lockScreen.style.opacity = '0';
+          setTimeout(function () {
+            lockScreen.style.display = 'none';
+          }, 1000);
+          mainContent.classList.remove('opacity-0', 'pointer-events-none');
+          startCounters();
+        } else {
+          card.classList.add('shake');
+          lockError.style.opacity = '1';
+          setTimeout(function () {
+            card.classList.remove('shake');
+            lockError.style.opacity = '0';
+            entry = '';
+            render();
+          }, 950);
+        }
+      }
+
+      function press(key) {
+        if (unlocked) return;
+        if (key === 'clear') {
+          entry = '';
+        } else if (key === 'backspace') {
+          entry = entry.slice(0, -1);
+        } else if (/^[0-9]$/.test(key) && entry.length < 6) {
+          entry += key;
+        }
+        render();
+        if (entry.length === 6) setTimeout(check, 200);
+      }
+
+      document.querySelectorAll('.keypad-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          press(btn.getAttribute('data-key'));
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (/^[0-9]$/.test(e.key)) press(e.key);
+        else if (e.key === 'Backspace') press('backspace');
+      });
+
+      render();
+    })();
+
+    /* ============ counters ============ */
+    var START_DATE = new Date('2021-12-31T00:00:00+02:00');
+    var countersStarted = false;
+
+    function startCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function tick() {
+      var now = new Date();
+      var total = Math.floor((now.getTime() - START_DATE.getTime()) / 1000);
+      if (total < 0) total = 0;
+
+      var days = Math.floor(total / 86400);
+      var hours = Math.floor((total % 86400) / 3600);
+      var minutes = Math.floor((total % 3600) / 60);
+      var seconds = total % 60;
+
+      setText('daysCount', days.toLocaleString('en-US'));
+      setText('hoursCount', pad(hours));
+      setText('minutesCount', pad(minutes));
+      setText('secondsCount', pad(seconds));
+
+      var years = Math.floor(days / 365);
+      var restDays = days - years * 365;
+      setText('fullDurationText', years + ' سنين و ' + restDays + ' يوم و ' + hours + ' ساعة و ' + minutes + ' دقيقة');
+    }
+
+    function pad(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function setText(id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    /* ============ constellation ============ */
+    var STAR_MESSAGES = [
+      'خمس سنين وقلبي لسه بيرتبك لما بتكلميني.',
+      'ضحكتك لوحدها بتغيّر يوم كامل.',
+      'كل تفصيلة صغيرة بينا أنا فاكرها.',
+      'أصعب يوم بيعدّي عليّا هو اللي مبكلمكيش فيه.',
+      'إنتي البيت اللي برجعله في آخر اليوم.',
+      'معاكي أنا بحب النسخة اللي بكونها من نفسي.',
+      'بحبك أكتر من امبارح وأقل من بكرة.',
+      'سنة جديدة وإحنا سوا، وكل اللي جاي أحلى.',
+      'كل سنة وإنتي طيبة يا روان 🤍'
+    ];
+
+    (function () {
+      var svgNS = 'http://www.w3.org/2000/svg';
+      var linesGroup = document.getElementById('constellationLines');
+      var starsGroup = document.getElementById('constellationStars');
+      var messageEl = document.getElementById('constellationMessage');
+      var hintEl = document.getElementById('constellationHint');
+      var glowEl = document.getElementById('heartBackdropGlow');
+      if (!linesGroup || !starsGroup) return;
+
+      var SCALE = 7.4;
+      var CX = 160;
+      var CY = 152;
+      var STEPS = 160;
+      var outline = [];
+
+      function heartPoint(t) {
+        var x = 16 * Math.pow(Math.sin(t), 3);
+        var y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        return { x: CX + x * SCALE, y: CY - y * SCALE };
+      }
+
+      for (var k = 0; k <= STEPS; k++) {
+        outline.push(heartPoint((k / STEPS) * Math.PI * 2));
+      }
+
+      var d = '';
+      outline.forEach(function (p, i) {
+        d += (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+      });
+
+      var basePath = document.createElementNS(svgNS, 'path');
+      basePath.setAttribute('d', d);
+      basePath.setAttribute('fill', 'none');
+      basePath.setAttribute('stroke', '#d4af37');
+      basePath.setAttribute('stroke-width', '1');
+      basePath.setAttribute('stroke-opacity', '0.18');
+      basePath.setAttribute('stroke-linejoin', 'round');
+      linesGroup.appendChild(basePath);
+
+      var brightPath = document.createElementNS(svgNS, 'path');
+      brightPath.setAttribute('d', d);
+      brightPath.setAttribute('fill', 'none');
+      brightPath.setAttribute('stroke', '#f6e2a6');
+      brightPath.setAttribute('stroke-width', '1.6');
+      brightPath.setAttribute('stroke-opacity', '0');
+      brightPath.setAttribute('stroke-linejoin', 'round');
+      brightPath.setAttribute('filter', 'drop-shadow(0 0 4px rgba(246,226,166,0.9))');
+      linesGroup.appendChild(brightPath);
+
+      var COUNT = STAR_MESSAGES.length;
+      var starEls = [];
+      var current = 0;
+
+      for (var i = 0; i < COUNT; i++) {
+        var idx = Math.round((i / COUNT) * STEPS);
+        var pt = outline[idx];
+        (function (index, point) {
+          var circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', point.x.toFixed(1));
+          circle.setAttribute('cy', point.y.toFixed(1));
+          circle.setAttribute('r', index === 0 ? '5.5' : '4');
+          circle.setAttribute('fill', '#f6e2a6');
+          circle.setAttribute('class', index === 0 ? 'star-active' : 'star-locked');
+          circle.addEventListener('click', function () {
+            if (index === current) reveal(index);
+          });
+          starsGroup.appendChild(circle);
+          starEls.push(circle);
+        })(i, pt);
+      }
+
+      function reveal(index) {
+        starEls[index].setAttribute('class', 'star-visited');
+        starEls[index].setAttribute('r', '4.5');
+        brightPath.setAttribute('stroke-opacity', ((index + 1) / COUNT * 0.85).toFixed(2));
+        showMessage(STAR_MESSAGES[index]);
+        current = index + 1;
+
+        if (current < COUNT) {
+          starEls[current].setAttribute('class', 'star-active');
+          starEls[current].setAttribute('r', '5.5');
+          hintEl.textContent = 'فاضل ' + (COUNT - current) + ' نجوم';
+        } else {
+          hintEl.textContent = 'خلصت النجوم، والقلب بقى كامل 🤍';
+          brightPath.setAttribute('stroke-opacity', '0.9');
+          glowEl.style.opacity = '1';
+        }
+      }
+
+      function showMessage(text) {
+        messageEl.style.opacity = '0';
+        messageEl.style.transform = 'translateY(6px)';
+        setTimeout(function () {
+          messageEl.textContent = text;
+          messageEl.style.opacity = '1';
+          messageEl.style.transform = 'translateY(0)';
+        }, 200);
+      }
+    })();
+
+    /* ============ music ============ */
+    (function () {
+      var audio = new Audio();
+      audio.src = 'song.mp3';
+      audio.preload = 'metadata';
+      audio.loop = false;
+
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playIcon');
+      var pauseIcon = document.getElementById('pauseIcon');
+      var fill = document.getElementById('progressFill');
+      var track = document.getElementById('progressTrack');
+      var curLabel = document.getElementById('currentTimeLabel');
+      var totalLabel = document.getElementById('totalTimeLabel');
+      var disc = document.getElementById('vinylDisc');
+      var hint = document.getElementById('musicHint');
+      var muted = true;
+      var toggleBtn = document.getElementById('audioToggleBtn');
+      var iconMuted = document.getElementById('iconMuted');
+      var iconUnmuted = document.getElementById('iconUnmuted');
+
+      audio.muted = true;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function syncIcons() {
+        playIcon.classList.toggle('hidden', !audio.paused);
+        pauseIcon.classList.toggle('hidden', audio.paused);
+        disc.classList.toggle('playing', !audio.paused);
+      }
+
+      playBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          var p = audio.play();
+          if (p && p.catch) {
+            p.catch(function () {
+              if (hint) hint.textContent = 'الأغنية مش مرفوعة لسه 🎵';
+            });
+          }
+        } else {
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener('play', syncIcons);
+      audio.addEventListener('pause', syncIcons);
+
+      audio.addEventListener('loadedmetadata', function () {
+        totalLabel.textContent = fmt(audio.duration);
+      });
+
+      audio.addEventListener('timeupdate', function () {
+        var pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        fill.style.width = pct.toFixed(2) + '%';
+        curLabel.textContent = fmt(audio.currentTime);
+      });
+
+      audio.addEventListener('ended', function () {
+        fill.style.width = '0%';
+        curLabel.textContent = '0:00';
+        syncIcons();
+      });
+
+      track.addEventListener('click', function (e) {
+        if (!audio.duration) return;
+        var rect = track.getBoundingClientRect();
+        var ratio = (e.clientX - rect.left) / rect.width;
+        if (ratio < 0) ratio = 0;
+        if (ratio > 1) ratio = 1;
+        audio.currentTime = ratio * audio.duration;
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          muted = !muted;
+          audio.muted = muted;
+          iconMuted.classList.toggle('hidden', !muted);
+          iconUnmuted.classList.toggle('hidden', muted);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
