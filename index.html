@@ -768,12 +768,9 @@
       }
     })();
 
-    /* ============ music ============ */
+    /* ============ music (official YouTube upload) ============ */
     (function () {
-      var audio = new Audio();
-      audio.src = 'song.mp3';
-      audio.preload = 'metadata';
-      audio.loop = false;
+      var VIDEO_ID = 'FmyQtbslamM';
 
       var playBtn = document.getElementById('playPauseBtn');
       var playIcon = document.getElementById('playIcon');
@@ -784,12 +781,22 @@
       var totalLabel = document.getElementById('totalTimeLabel');
       var disc = document.getElementById('vinylDisc');
       var hint = document.getElementById('musicHint');
-      var muted = true;
       var toggleBtn = document.getElementById('audioToggleBtn');
       var iconMuted = document.getElementById('iconMuted');
       var iconUnmuted = document.getElementById('iconUnmuted');
 
-      audio.muted = true;
+      var holder = document.createElement('div');
+      holder.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;height:180px;opacity:0.01;pointer-events:none;';
+      var inner = document.createElement('div');
+      inner.id = 'ytPlayer';
+      holder.appendChild(inner);
+      document.body.appendChild(holder);
+
+      var player = null;
+      var ready = false;
+      var playing = false;
+      var timer = null;
+      var muted = false;
 
       function fmt(sec) {
         if (!isFinite(sec) || sec < 0) sec = 0;
@@ -798,62 +805,128 @@
         return m + ':' + (s < 10 ? '0' + s : s);
       }
 
-      function syncIcons() {
-        playIcon.classList.toggle('hidden', !audio.paused);
-        pauseIcon.classList.toggle('hidden', audio.paused);
-        disc.classList.toggle('playing', !audio.paused);
+      function setPlaying(state) {
+        playing = state;
+        playIcon.classList.toggle('hidden', state);
+        pauseIcon.classList.toggle('hidden', !state);
+        disc.classList.toggle('playing', state);
       }
 
-      playBtn.addEventListener('click', function () {
-        if (audio.paused) {
-          var p = audio.play();
-          if (p && p.catch) {
-            p.catch(function () {
-              if (hint) hint.textContent = 'الأغنية مش مرفوعة لسه 🎵';
-            });
+      function updateProgress() {
+        if (!player || !ready) return;
+        var d = 0;
+        var c = 0;
+        try { d = player.getDuration(); c = player.getCurrentTime(); } catch (err) { return; }
+        if (d > 0) {
+          fill.style.width = ((c / d) * 100).toFixed(2) + '%';
+          totalLabel.textContent = fmt(d);
+        }
+        curLabel.textContent = fmt(c);
+      }
+
+      function startTimer() {
+        stopTimer();
+        timer = setInterval(updateProgress, 400);
+      }
+
+      function stopTimer() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function createPlayer() {
+        player = new YT.Player('ytPlayer', {
+          height: '180',
+          width: '320',
+          videoId: VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1
+          },
+          events: {
+            onReady: function () {
+              ready = true;
+              try { totalLabel.textContent = fmt(player.getDuration()); } catch (err) {}
+            },
+            onStateChange: function (e) {
+              if (e.data === 1) {
+                setPlaying(true);
+                startTimer();
+                if (hint) hint.textContent = 'حلم سنين — تامر حسني';
+              } else if (e.data === 2) {
+                setPlaying(false);
+                stopTimer();
+              } else if (e.data === 0) {
+                setPlaying(false);
+                stopTimer();
+                fill.style.width = '0%';
+                curLabel.textContent = '0:00';
+              }
+            }
           }
+        });
+      }
+
+      function bootPlayer() {
+        if (window.YT && window.YT.Player) {
+          createPlayer();
         } else {
-          audio.pause();
+          setTimeout(bootPlayer, 250);
+        }
+      }
+
+      window.onYouTubeIframeAPIReady = bootPlayer;
+
+      var api = document.createElement('script');
+      api.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(api);
+      setTimeout(bootPlayer, 600);
+
+      playBtn.addEventListener('click', function () {
+        if (!ready) {
+          if (hint) hint.textContent = 'ثانية واحدة…';
+          return;
+        }
+        if (playing) {
+          player.pauseVideo();
+        } else {
+          player.playVideo();
         }
       });
 
-      audio.addEventListener('play', syncIcons);
-      audio.addEventListener('pause', syncIcons);
-
-      audio.addEventListener('loadedmetadata', function () {
-        totalLabel.textContent = fmt(audio.duration);
-      });
-
-      audio.addEventListener('timeupdate', function () {
-        var pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-        fill.style.width = pct.toFixed(2) + '%';
-        curLabel.textContent = fmt(audio.currentTime);
-      });
-
-      audio.addEventListener('ended', function () {
-        fill.style.width = '0%';
-        curLabel.textContent = '0:00';
-        syncIcons();
-      });
-
       track.addEventListener('click', function (e) {
-        if (!audio.duration) return;
+        if (!ready) return;
+        var d = 0;
+        try { d = player.getDuration(); } catch (err) { return; }
+        if (!d) return;
         var rect = track.getBoundingClientRect();
         var ratio = (e.clientX - rect.left) / rect.width;
         if (ratio < 0) ratio = 0;
         if (ratio > 1) ratio = 1;
-        audio.currentTime = ratio * audio.duration;
+        player.seekTo(ratio * d, true);
+        updateProgress();
       });
 
       if (toggleBtn) {
         toggleBtn.addEventListener('click', function () {
           muted = !muted;
-          audio.muted = muted;
           iconMuted.classList.toggle('hidden', !muted);
           iconUnmuted.classList.toggle('hidden', muted);
+          if (!ready) return;
+          if (muted) player.mute(); else player.unMute();
         });
       }
+
+      iconMuted.classList.add('hidden');
+      iconUnmuted.classList.remove('hidden');
     })();
+
   </script>
 
 </body>
