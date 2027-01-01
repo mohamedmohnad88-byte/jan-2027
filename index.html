@@ -246,9 +246,43 @@
       border-radius: 9999px;
     }
   </style>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    #nebula {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('nebula.jpg');
+      background-size: cover;
+      background-position: center 38%;
+      background-repeat: no-repeat;
+      opacity: 0.78;
+      animation: nebulaDrift 22s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes nebulaDrift {
+      0%, 100% { opacity: 0.82; transform: scale(1) translateY(0); }
+      50% { opacity: 1; transform: scale(1.06) translateY(-1%); }
+    }
+
+    .date-display {
+      font-family: 'Cinzel', 'Amiri', serif;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #nebula { animation: none; }
+    }
+  </style>
 </head>
 <body class="relative text-[#fdf8ec]">
 
+  <div id="nebula"></div>
   <canvas id="galaxyCanvas"></canvas>
 
   <button
@@ -323,7 +357,7 @@
 
     <section id="heroSection" class="min-h-screen flex flex-col items-center justify-center px-6 text-center relative">
       <div class="mt-10 sm:mt-16">
-        <div dir="ltr" class="font-amiri text-5xl sm:text-7xl font-bold tracking-wide text-gold-glow mb-4">
+        <div dir="ltr" class="date-display text-5xl sm:text-7xl text-gold-glow mb-4">
           01 Jan 2027
         </div>
         <h2 class="font-ruqaa text-3xl sm:text-5xl text-[#fff4d6] drop-shadow-[0_2px_18px_rgba(212,175,55,0.6)] leading-relaxed mb-3">
